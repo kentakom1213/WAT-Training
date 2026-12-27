@@ -8,6 +8,6 @@ test("10: Euclidean algorithm", async () => {
     [0, 0, 0], [0, 9, 9], [8, 0, 8], [18, 12, 6],
     [48, 18, 6], [13, 17, 1], [21, 21, 21], [270, 192, 6],
   ]) {
-    assert.equal(gcd(a, b), expected);
+    assert.equal(gcd(a, b), expected, `gcd(${a}, ${b})`);
   }
 });
