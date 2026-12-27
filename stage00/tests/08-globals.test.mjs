@@ -2,19 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { exportsOf } from "./helpers.mjs";
 
-test("08: read (initial counter)", async () => {
+test("00/08: read (initial counter)", async () => {
   const { read } = await exportsOf("08-globals");
   assert.equal(read(), 0, "read() of a newly created instance");
 });
 
-test("08: tick", async () => {
+test("00/08: tick", async () => {
   const { tick } = await exportsOf("08-globals");
   for (const expected of [1, 2, 3]) {
     assert.equal(tick(), expected, `tick() should return ${expected} on call ${expected}`);
   }
 });
 
-test("08: reset", async () => {
+test("00/08: reset", async () => {
   const { tick, read, reset } = await exportsOf("08-globals");
   tick();
   tick();
@@ -23,7 +23,7 @@ test("08: reset", async () => {
   assert.equal(tick(), 1, "tick() after reset()");
 });
 
-test("08: instance isolation", async () => {
+test("00/08: instance isolation", async () => {
   const first = await exportsOf("08-globals");
   const second = await exportsOf("08-globals");
   first.tick();

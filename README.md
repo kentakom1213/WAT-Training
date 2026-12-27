@@ -9,23 +9,31 @@ WAT を使いこなすだけでなく，将来 Wasm ランタイムを自作す�
 - Stage 01 — Linear Memory：配列，ロード・ストア，メモリ操作（今後追加）．
 - Stage 02 以降：アルゴリズム，データ構造，Host 連携，バイナリの理解（今後追加）．
 
+### 問題ID
+
+問題は **Stage番号/問題番号** 形式（例：`00/01`）で管理します．
+Stage 01 の最初の問題は `01/01` です．
+Stage番号は `stage00/` などのディレクトリ名，問題番号は `01-arithmetic.wat` などのファイル名で表します．
+テスト表示と CLI にも同じ問題IDを使用します．
+
 ### セットアップ
 
 Node.js 20 以上と pnpm を使用します．
 
 ```sh
 pnpm install
-pnpm check            # すべての WAT が構文・型検証を通るか確認
-pnpm test 01           # 01 のテストのみ実行
-pnpm test 09           # 09 のテストのみ実行
-pnpm test              # すべてのテスト（未解答の課題は失敗して正常）
+pnpm check         # 全 Stage の WAT の構文・型検証
+pnpm test 00/01    # Stage 00 の問題 01 のみ実行
+pnpm test 00/09    # Stage 00 の問題 09 のみ実行
+pnpm test 00       # Stage 00 の全問題を実行
+pnpm test          # 全 Stage の全問題を実行
 ```
 
 問題文は [stage00/README.md](stage00/README.md)，解答する WAT は `stage00/exercises/` にあります．
 **未解答の初期コードは意図的に誤った値を返すため，テストは最初からすべて成功しません．**
-`check` は「書式と Wasm の型検証」，`test` は「仕様を満たすか」の確認です．
+`check` は「構文・型検証」，`test` は「仕様を満たすか」の確認です．
 
-Stage 00 の JavaScript 追加課題は `stage00/js/call-wasm.mjs` を編集します．
+Stage 00 の JavaScript 追加課題は `stage00/js/11-call-wasm.mjs` を編集します．
 課題コード以外の JS はまずテスト・コンパイル用の教材として読んでみてください．
 
 ## 学習方針

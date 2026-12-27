@@ -19,3 +19,5 @@ jobs:
             node --check "$source"
           done
       - run: npm run check
+      - name: Check exercise selector
+        run: node --test scripts/test-runner.test.mjs

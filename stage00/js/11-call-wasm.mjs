@@ -1,7 +1,7 @@
 import { compileWat } from "../../scripts/wat.mjs";
 
 /**
- * Stage 00 / 11: JavaScript から Wasm の関数を呼び出す．
+ * Exercise 00/11: JavaScript から Wasm の関数を呼び出す．
  *
  * 先に 01-arithmetic.wat を完成させてください．
  * compileWat は WAT ファイルを Wasm バイナリ (Uint8Array) に変換します．
