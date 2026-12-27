@@ -2,12 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { exportsOf } from "./helpers.mjs";
 
-test("00/03: signed maximum of three values", async () => {
-  const { max3 } = await exportsOf("03-locals");
-  for (const values of [
-    [3, 5, 4], [10, 2, 1], [-5, -2, -3], [7, 7, 7],
-    [0, -1, -2147483648], [-2147483648, -2147483647, -2],
+test("00/03: combine (reuse a local variable)", async () => {
+  const { combine } = await exportsOf("03-locals");
+  for (const [a, b, c] of [
+    [1, 2, 3],
+    [0, 0, 0],
+    [-2, 5, 7],
+    [-4, -1, -3],
+    [100, -100, 25],
+    [30000, 40000, -5],
+    [2147483647, 1, 2],
   ]) {
-    assert.equal(max3(...values), Math.max(...values), `max3(${values.join(", ")})`);
+    const intermediate = (a + b) | 0;
+    const expected = (Math.imul(intermediate, intermediate) + c) | 0;
+    assert.equal(combine(a, b, c), expected, `combine(${a}, ${b}, ${c})`);
   }
 });
