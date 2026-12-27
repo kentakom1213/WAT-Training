@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const filter = process.argv[2];
 
 // 00-01 は問題単位，00 は Stage 単位．引数なしは全 Stage．
-if (process.argv.length > 3 || (filter && !/^\d{2}(-\d{2})?$/.test(filter))) {
+if (process.argv.length > 3 || (filter && !/^[0-9]{2}(-[0-9]{2})?$/.test(filter))) {
   console.error("Usage: pnpm test [SS | SS-NN] (e.g. 00 or 00-01)");
   process.exit(2);
 }
@@ -32,7 +32,8 @@ for (const stage of stageNames) {
   }
 
   for (const name of entries.sort()) {
-    if (!new RegExp(`^${stageId}-\\d{2}-.+\\.test\\.mjs$`).test(name)) continue;
+    if (!name.startsWith(`${stageId}-`) || !name.endsWith(".test.mjs")) continue;
+    if (!/^[0-9]{2}$/.test(name.slice(3, 5)) || name[5] !== "-") continue;
     if (filter?.length === 5 && !name.startsWith(`${filter}-`)) continue;
     tests.push(join(directory, name));
   }
