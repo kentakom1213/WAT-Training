@@ -8,6 +8,6 @@ test("03: signed maximum of three values", async () => {
     [3, 5, 4], [10, 2, 1], [-5, -2, -3], [7, 7, 7],
     [0, -1, -2147483648], [-2147483648, -2147483647, -2],
   ]) {
-    assert.equal(max3(...values), Math.max(...values));
+    assert.equal(max3(...values), Math.max(...values), `max3(${values.join(", ")})`);
   }
 });

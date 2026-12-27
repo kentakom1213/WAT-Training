@@ -13,4 +13,9 @@ jobs:
         with:
           node-version: "22"
       - run: npm install --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: |
+          for source in scripts/*.mjs stage00/js/*.mjs stage00/tests/*.mjs; do
+            node --check "$source"
+          done
       - run: npm run check
