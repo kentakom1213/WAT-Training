@@ -5,7 +5,8 @@ const wabtPromise = wabtFactory();
 
 /** WAT をコンパイル・検証して Wasm バイナリを返す． */
 export async function compileWat(path) {
-  const source = await readFile(path, "utf8");
+  // 日本語コメントも含めて UTF-8 のバイト列として渡す．
+  const source = await readFile(path);
   const wabt = await wabtPromise;
   const parsed = wabt.parseWat(String(path), source);
 
