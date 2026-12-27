@@ -1,7 +1,8 @@
 # Stage 00 — WAT Fundamentals
 
-WAT（WebAssembly Text Format）の基本文法を復習しながら，**自分で関数を書き，オペランドスタックと制御フローを説明できる**ことを目指します．
-[Watlings](https://github.com/EmNudge/watlings) と内容が重複していても構いません．この Stage では線形メモリを使わず，整数・関数・変数・制御フローに集中します．
+WAT（WebAssembly Text Format）の基本命令と構文を，実装を通して学ぶ Stage です．
+整数演算，関数，変数，条件分岐，ループを扱い，**自分で WAT の関数を書いてオペランドスタックと制御フローを説明できる**ことを目指します．
+この Stage では線形メモリを使いません．
 
 ## この Stage のゴール
 
