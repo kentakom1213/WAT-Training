@@ -6,9 +6,13 @@ import { fileURLToPath } from "node:url";
 const runner = fileURLToPath(new URL("./test.mjs", import.meta.url));
 
 function run(...args) {
+  // node --test の環境を子プロセスに引き継ぐと，再帰実行とみなされてテストがスキップされる．
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
   const result = spawnSync(process.execPath, [runner, ...args], {
     encoding: "utf8",
     timeout: 20000,
+    env,
   });
   if (result.error) throw result.error;
   return { status: result.status, output: result.stdout + result.stderr };
